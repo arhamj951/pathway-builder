@@ -1,0 +1,28 @@
+{
+  "name": "pathway-builder",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A flowchart editor with real version history: save versions, see track changes on the canvas, and build a new version by accepting or rejecting each change.",
+  "author": "Arham Jamshaid",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^4.1.12"
+  }
+}
