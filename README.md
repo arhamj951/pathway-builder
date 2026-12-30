@@ -6,7 +6,7 @@ A flowchart editor with real version history. Draw a flow, walk through it one a
 
 ![Pathway Builder comparing two versions: added steps outlined in green, a removed step dashed in red, renamed steps in amber showing their old name, and a list of changes with checkboxes to accept or reject each one](docs/screenshot.png)
 
-I built version history, track changes and compare-and-build for a production flowchart editor built on React Flow. This is a standalone rebuild of the idea, written from scratch.
+An original app, designed and written from scratch, about a problem I find interesting: how do you compare two versions of a flowchart and keep the best of both?
 
 ## What you can do
 
