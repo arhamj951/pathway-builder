@@ -1,4 +1,5 @@
-import type { Flow, Version } from './lib/model';
+import { tidy } from './lib/layout';
+import type { Flow, Kind, Version } from './lib/model';
 
 const v1: Flow = {
   steps: [
@@ -42,4 +43,35 @@ const v2: Flow = {
 export const seedVersions = (now: number): Version[] => [
   { number: 1, savedAt: now - 9 * 86_400_000, note: 'First version', flow: v1 },
   { number: 2, savedAt: now - 2 * 86_400_000, note: 'Urgent outages skip the help articles', flow: v2 },
+];
+
+type Row = [id: string, kind: Kind, label: string, ...to: (string | [string, string])[]];
+const flow = (rows: Row[]): Flow => tidy({
+  steps: rows.map(([id, kind, label]) => ({ id, kind, label, x: 0, y: 0 })),
+  links: rows.flatMap(([id, , , ...to]) => to.map((t) => (typeof t === 'string' ? { id: `${id}-${t}`, source: id, target: t } : { id: `${id}-${t[0]}`, source: id, target: t[0], label: t[1] }))),
+});
+
+export const TEMPLATES: { name: string; about: string; flow: Flow }[] = [
+  { name: 'Blank flow', about: 'A start and an end', flow: flow([['start', 'start', 'Start', 'end'], ['end', 'end', 'Done']]) },
+  { name: 'Bug triage', about: 'From report to fix', flow: flow([
+    ['start', 'start', 'A bug is reported', 'repro'],
+    ['repro', 'decision', 'Can we reproduce it?', ['blocks', 'Yes'], ['ask', 'No']],
+    ['ask', 'step', 'Ask the reporter for steps', 'repro'],
+    ['blocks', 'decision', 'Does it block people?', ['hotfix', 'Yes'], ['queue', 'No']],
+    ['hotfix', 'step', 'Fix it now and add a test', 'review'],
+    ['queue', 'step', 'Add it to the next sprint', 'review'],
+    ['review', 'step', 'Review and release', 'end'],
+    ['end', 'end', 'Tell the reporter'],
+  ]) },
+  { name: 'Release checklist', about: 'Ship or roll back', flow: flow([
+    ['start', 'start', 'Release branch is ready', 'tests'],
+    ['tests', 'decision', 'Do all tests pass?', ['deploy', 'Yes'], ['fix', 'No']],
+    ['fix', 'step', 'Fix the failing tests', 'tests'],
+    ['deploy', 'step', 'Deploy to a few users', 'errors'],
+    ['errors', 'decision', 'Are errors going up?', ['back', 'Yes'], ['all', 'No']],
+    ['back', 'step', 'Roll back and investigate', 'stopped'],
+    ['all', 'step', 'Deploy to everyone', 'done'],
+    ['stopped', 'end', 'Release stopped'],
+    ['done', 'end', 'Released'],
+  ]) },
 ];
